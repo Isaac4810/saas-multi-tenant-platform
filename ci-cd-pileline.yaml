@@ -1,0 +1,19 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v3
+    
+    - name: Build Docker image
+      run: docker build -t saas-app .
+    
+    - name: Deploy to Kubernetes
+      run: kubectl apply -f deployment.yaml
